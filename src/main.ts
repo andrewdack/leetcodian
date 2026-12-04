@@ -12,13 +12,7 @@ import {
 	SampleSettingTab,
 } from './settings';
 
-// Remember to rename these classes and interfaces!
-
-/**
- * The plugin's entry point. Obsidian creates one instance of this class
- * when the plugin is enabled and calls {@link MyPlugin.onload}.
- */
-export default class MyPlugin extends Plugin {
+export default class LeetCodianPlugin extends Plugin {
 	/** The current settings, loaded in {@link MyPlugin.onload}. */
 	settings!: MyPluginSettings;
 
@@ -31,9 +25,9 @@ export default class MyPlugin extends Plugin {
 		await this.loadSettings();
 
 		// This creates an icon in the left ribbon.
-		this.addRibbonIcon('dice', 'Sample', (_evt: MouseEvent) => {
+		this.addRibbonIcon('dice', 'Greet', (_evt: MouseEvent) => {
 			// Called when the user clicks the icon.
-			new Notice('This is a notice!');
+			new Notice('Hello world!');
 		});
 
 		// This adds a status bar item to the bottom of the app. Does not work on mobile apps.
