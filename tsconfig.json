@@ -1,5 +1,7 @@
 {
 	"compilerOptions": {
+		"verbatimModuleSyntax": true,
+		"skipLibCheck": true,
 		"inlineSourceMap": true,
 		"inlineSources": true,
 		"module": "ESNext",
@@ -15,5 +17,5 @@
 		"allowSyntheticDefaultImports": true,
 		"lib": ["ES2021", "DOM"]
 	},
-	"include": ["src/**/*.ts"]
+	"include": ["**/*.ts", "**/*.svelte"]
 }
