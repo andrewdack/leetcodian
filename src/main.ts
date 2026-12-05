@@ -1,14 +1,14 @@
 import {
 	Editor,
 	MarkdownView,
-	MarkdownFileInfo,
+	type MarkdownFileInfo,
 	Modal,
 	Notice,
 	Plugin,
 } from 'obsidian';
 import {
 	DEFAULT_SETTINGS,
-	MyPluginSettings,
+	type MyPluginSettings,
 	SampleSettingTab,
 } from './settings';
 
