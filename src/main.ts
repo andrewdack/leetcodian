@@ -8,13 +8,12 @@ import {
 } from 'obsidian';
 import {
 	DEFAULT_SETTINGS,
-	type MyPluginSettings,
-	SampleSettingTab,
+	type LeetCodianSettings,
+	LeetCodianSettingsTab,
 } from './settings';
 
 export default class LeetCodianPlugin extends Plugin {
-	/** The current settings, loaded in {@link MyPlugin.onload}. */
-	settings!: MyPluginSettings;
+	settings!: LeetCodianSettings;
 
 	/**
 	 * Called when the plugin is enabled. Register commands, views and
@@ -27,7 +26,7 @@ export default class LeetCodianPlugin extends Plugin {
 		// This creates an icon in the left ribbon.
 		this.addRibbonIcon('dice', 'Greet', (_evt: MouseEvent) => {
 			// Called when the user clicks the icon.
-			new Notice('Hello world!');
+            new Notice('Hello world!');
 		});
 
 		// This adds a status bar item to the bottom of the app. Does not work on mobile apps.
@@ -39,7 +38,7 @@ export default class LeetCodianPlugin extends Plugin {
 			id: 'open-modal-simple',
 			name: 'Open modal (simple)',
 			callback: () => {
-				new SampleModal(this.app).open();
+				new GreetingModal(this.app).open();
 			},
 		});
 		// This adds an editor command that can perform some operation on the current editor instance
@@ -65,7 +64,7 @@ export default class LeetCodianPlugin extends Plugin {
 					// If checking is true, we're simply "checking" if the command can be run.
 					// If checking is false, then we want to actually perform the operation.
 					if (!checking) {
-						new SampleModal(this.app).open();
+						new GreetingModal(this.app).open();
 					}
 
 					// This command will only show up in Command Palette when the check function returns true
@@ -76,18 +75,13 @@ export default class LeetCodianPlugin extends Plugin {
 		});
 
 		// This adds a settings tab so the user can configure various aspects of the plugin
-		this.addSettingTab(new SampleSettingTab(this.app, this));
+		this.addSettingTab(new LeetCodianSettingsTab(this.app, this));
 
 		// If the plugin hooks up any global DOM events (on parts of the app that doesn't belong to this plugin)
 		// Using this function will automatically remove the event listener when this plugin is disabled.
 		this.registerDomEvent(activeDocument, 'click', (_evt: MouseEvent) => {
 			new Notice('Click');
 		});
-
-		// When registering intervals, this function will automatically clear the interval when the plugin is disabled.
-		this.registerInterval(
-			window.setInterval(() => console.log('setInterval'), 5 * 60 * 1000),
-		);
 	}
 
 	/**
@@ -104,7 +98,7 @@ export default class LeetCodianPlugin extends Plugin {
 		this.settings = Object.assign(
 			{},
 			DEFAULT_SETTINGS,
-			(await this.loadData()) as Partial<MyPluginSettings>,
+			(await this.loadData()) as Partial<LeetCodianSettings>,
 		);
 	}
 
@@ -115,7 +109,7 @@ export default class LeetCodianPlugin extends Plugin {
 }
 
 /** A modal that shows a short message, opened by the sample commands. */
-class SampleModal extends Modal {
+class GreetingModal extends Modal {
 	onOpen() {
 		const { contentEl } = this;
 		contentEl.setText('Woah!');
